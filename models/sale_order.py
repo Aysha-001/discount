@@ -33,8 +33,6 @@ class SaleOrder(models.Model):
 
     def action_confirm(self):
         for order in self:
-            if not self.env.user.has_group('sales_team.group_sale_manager'):
-                raise UserError("You do not have the permissions to confirm this order.")
             if order.overall_discount > 10.0 and order.approval_state != 'approved':
                 raise UserError("You cannot confirm orders with discount above 10% without approval.")
         return super().action_confirm()
