@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+    <record id="sale_order_view_inherit_discount" model="ir.ui.view">
+        <field name="name">sale.order.inherit.discount</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+             <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="statusbar_visible">
+                    draft,sent,waiting_discount_approval,sale
+                </attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="overall_discount"/>
+                <field name="approval_state" decoration_info="approval_state=='pending'"
+                       decoration_success="approval_state=='approved'" widget="badge"
+                        invisible="overall_discount &lt; 10.0"/>
+                    <field name="approved_by" invisible="approval_state != 'approved'"/>
+                    <field name="approved_date" invisible="approval_state != 'approved'"/>
+
+            </xpath>
+
+              <xpath expr="//header" position="inside">
+                <button name="approve_discount"
+                        type="object"
+                        string="Approve Discount"
+                        groups="sales_team.group_sale_manager"
+                        invisible="state != 'waiting_discount_approval'"/>
+
+                  <button name="action_request_approval"
+                        string="Request Approval"
+                        type="object"
+                        groups="!sales_team.group_sale_manager"
+                        invisible="approval_state in ('approved', 'pending')"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

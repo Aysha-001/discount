@@ -1,0 +1,13 @@
+<odoo>
+    <template id="report_saleorder_document_inherit_discount" inherit_id="sale.report_saleorder_document">
+    <xpath expr="//div[@name='so_total_summary']" position="after">
+        <div t-if="doc.approval_state=='approved'" class="mt-4" style="border-top: 1px solid black; padding-top: 10px;">
+            <p>
+                <strong>Discount Authorization:</strong><br/>
+                This discount was approved by <span t-field="doc.approved_by.name"/>
+                on <span t-field="doc.approved_date" t-options='{"widget": "date"}'/>.
+            </p>
+        </div>
+    </xpath>
+</template>
+</odoo>

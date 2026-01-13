@@ -1,0 +1,6 @@
+<odoo>
+    <menuitem
+            id="custom_discount_root"
+            name="Discount sales"
+            sequence="11"/>
+</odoo>
